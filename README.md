@@ -104,3 +104,18 @@ Berikut adalah linimasa pengembangan proyek **GlowWise** berdasarkan riwayat pen
     - **Pembaruan ERD & RAT (6 Tabel):** Memasukkan entitas `product_reviews` dan memperjelas relasi antar tabel (`users`, `skin_scans`, `skincare_ingredients`, `skincare_products`, `daily_routines`, `product_reviews`) beserta aturan integritas referensial (`ON DELETE CASCADE` dan `ON DELETE RESTRICT`).
     - **Finalisasi Dokumen SRS:** Penyelarasan seluruh Bab 1–6 dan Lampiran A–C beserta tabel matriks kebutuhan fungsional ke dalam dokumen siap pakai.
 
+### Minggu 4 (30 November 2026 – 6 Desember 2026)
+
+*Fokus: Audit & Penyempurnaan Dokumen SRS Final, Diagram Use Case, Kamus Data & ERD Crow's Foot*
+
+- *Sabtu, 5 Desember 2026*
+  - **Penyelarasan SRS & Pembaruan Use Case Diagram:**
+    - **Bab 1 & Bab 2:** Penyelarasan konvensi penulisan, ruang lingkup, serta pembaruan daftar fitur dan hak akses untuk entitas `product_reviews`.
+    - **Use Case Diagram:** Perbaikan tata letak diagram Use Case (`SF-01A` s.d. `SF-07`), penghapusan ketergantungan eksternal berlebih, serta penyesuaian arah relasi `<<include>>` dan `<<extend>>` (`Login` → `Logout`).
+  - **Finalisasi SRS GlowWise & Pembaruan Pemodelan Basis Data:**
+    - **Bab 3–6 & Appendix B:** Penyempurnaan seluruh diagram CRUDS (`SF-01` s.d. `SF-07` termasuk aksi `Delete` PDF Lokal), pembersihan placeholder, perbaikan **Tabel Matriks RAT (6 relasi)**, serta penambahan **6 Tabel Struktur/Kamus Data** PostgreSQL.
+    - **Pembaruan ERD & Daftar Isi:** Pembaruan ERD Notasi Chen dengan tanda hubung kaki gagak (`||` dan `o<`) serta pembaruan nomor halaman Daftar Isi (TOC).
+  - **Inisialisasi & Penyelesaian Backend REST API (`0255_API_GlowWise`)** (`ecdd7f8`, `ecc9b7f`, `feaf233`, `4fb7acb`, `0bc1fdc`, `90bf0ef`, `e7e8be7`, `ca68917`, `a32b361`, `979a1de`, `745a982`):
+    - **Database PostgreSQL & Seeder:** Pembuatan database `glowwise_db`, skema DDL 6 tabel relasional (`users`, `skincare_ingredients`, `skincare_products`, `skin_scans`, `daily_routines`, `product_reviews`), serta skrip data awal (`seed.sql`) untuk akun Admin, master bahan aktif, dan katalog produk.
+    - **Modul Auth & Seluruh Endpoint CRUDS:** Implementasi otentikasi JWT (*Access* & *Refresh Token*), RBAC (`user` & `admin`), `bcrypt`, pembaruan profil & daftar pengguna (`SF-01`), CRUDS Bahan Aktif & *Conflict Checker* (`/api/ingredients`), Katalog Produk (`/api/products`), Jadwal Rutinitas AM/PM (`/api/routines`), Ulasan & Rating Produk (`/api/reviews`), serta Scan Wajah & integrasi *YouCam Skin Analysis API* (`/api/skin-scan`).
+
