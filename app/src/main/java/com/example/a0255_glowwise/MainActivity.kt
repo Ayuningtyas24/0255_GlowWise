@@ -4,44 +4,27 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.example.a0255_glowwise.apiservice.RetrofitClient
+import com.example.a0255_glowwise.repositori.AuthRepository
+import com.example.a0255_glowwise.repositori.TokenManager
 import com.example.a0255_glowwise.ui.theme._0255_GlowWiseTheme
+import com.example.a0255_glowwise.uicontroller.PetaNavigasi
+import com.example.a0255_glowwise.viewmodel.AuthViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val tokenManager = TokenManager(applicationContext)
+        val apiService = RetrofitClient.create(tokenManager)
+        val authRepository = AuthRepository(apiService, tokenManager)
+        val authViewModel = AuthViewModel(authRepository)
+
         setContent {
             _0255_GlowWiseTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                PetaNavigasi(authViewModel = authViewModel)
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    _0255_GlowWiseTheme {
-        Greeting("Android")
     }
 }
