@@ -1,3 +1,36 @@
 <resources>
-    <string name="app_name">0255_GlowWise</string>
+    <string name="app_name">GlowWise</string>
+
+    <!-- Otentikasi -->
+    <string name="login_title">Masuk ke GlowWise</string>
+    <string name="register_title">Daftar Akun Baru</string>
+    <string name="label_nama">Nama Lengkap</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Kata Sandi</string>
+    <string name="label_jenis_kulit">Jenis Kulit</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="btn_logout">Keluar</string>
+
+    <!-- Navigasi & Fitur Utama -->
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_scan">Scan Kulit</string>
+    <string name="nav_katalog">Katalog</string>
+    <string name="nav_bahan">Bahan Aktif</string>
+    <string name="nav_rutinitas">Rutinitas</string>
+    <string name="nav_ulasan">Ulasan</string>
+    <string name="nav_pdf">Laporan PDF</string>
+
+    <!-- Aksi Umum -->
+    <string name="btn_simpan">Simpan</string>
+    <string name="btn_batal">Batal</string>
+    <string name="btn_hapus">Hapus</string>
+    <string name="btn_ubah">Ubah</string>
+    <string name="btn_cari">Cari</string>
+    <string name="btn_retry">Muat Ulang</string>
+
+    <!-- Validasi Dasar -->
+    <string name="err_field_kosong">Kolom ini wajib diisi</string>
+    <string name="err_email_invalid">Format email tidak valid</string>
+    <string name="err_password_short">Kata sandi minimal 8 karakter</string>
 </resources>
