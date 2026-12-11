@@ -108,14 +108,28 @@ Berikut adalah linimasa pengembangan proyek **GlowWise** berdasarkan riwayat pen
 
 *Fokus: Audit & Penyempurnaan Dokumen SRS Final, Diagram Use Case, Kamus Data & ERD Crow's Foot*
 
-- *Sabtu, 5 Desember 2026*
+- *Jumat, 4 Desember 2026*
   - **Penyelarasan SRS & Pembaruan Use Case Diagram:**
     - **Bab 1 & Bab 2:** Penyelarasan konvensi penulisan, ruang lingkup, serta pembaruan daftar fitur dan hak akses untuk entitas `product_reviews`.
     - **Use Case Diagram:** Perbaikan tata letak diagram Use Case (`SF-01A` s.d. `SF-07`), penghapusan ketergantungan eksternal berlebih, serta penyesuaian arah relasi `<<include>>` dan `<<extend>>` (`Login` → `Logout`).
+- *Jumat, 4 Desember 2026 – Sabtu, 5 Desember 2026*
   - **Finalisasi SRS GlowWise & Pembaruan Pemodelan Basis Data:**
     - **Bab 3–6 & Appendix B:** Penyempurnaan seluruh diagram CRUDS (`SF-01` s.d. `SF-07` termasuk aksi `Delete` PDF Lokal), pembersihan placeholder, perbaikan **Tabel Matriks RAT (6 relasi)**, serta penambahan **6 Tabel Struktur/Kamus Data** PostgreSQL.
     - **Pembaruan ERD & Daftar Isi:** Pembaruan ERD Notasi Chen dengan tanda hubung kaki gagak (`||` dan `o<`) serta pembaruan nomor halaman Daftar Isi (TOC).
+- *Sabtu, 5 Desember 2026*
   - **Inisialisasi & Penyelesaian Backend REST API (`0255_API_GlowWise`)** (`ecdd7f8`, `ecc9b7f`, `feaf233`, `4fb7acb`, `0bc1fdc`, `90bf0ef`, `e7e8be7`, `ca68917`, `a32b361`, `979a1de`, `745a982`):
     - **Database PostgreSQL & Seeder:** Pembuatan database `glowwise_db`, skema DDL 6 tabel relasional (`users`, `skincare_ingredients`, `skincare_products`, `skin_scans`, `daily_routines`, `product_reviews`), serta skrip data awal (`seed.sql`) untuk akun Admin, master bahan aktif, dan katalog produk.
     - **Modul Auth & Seluruh Endpoint CRUDS:** Implementasi otentikasi JWT (*Access* & *Refresh Token*), RBAC (`user` & `admin`), `bcrypt`, pembaruan profil & daftar pengguna (`SF-01`), CRUDS Bahan Aktif & *Conflict Checker* (`/api/ingredients`), Katalog Produk (`/api/products`), Jadwal Rutinitas AM/PM (`/api/routines`), Ulasan & Rating Produk (`/api/reviews`), serta Scan Wajah & integrasi *YouCam Skin Analysis API* (`/api/skin-scan`).
+
+### Minggu 5 (7 Desember 2026 – 13 Desember 2026)
+
+*Fokus: Setup Pondasi Frontend Android (Gradle, Resources, Network & MVVM) serta Implementasi Modul Otentikasi (`SF-01`)*
+
+- *Jumat, 11 Desember 2026*
+  - **Setup Pondasi Frontend & Layer Data Otentikasi** (`261eea4`, `8c85a51`, `8d16f96`, `ad7ff24`, `3885a30`, `e7d618c`, `043f625`, `a15316c`, `6b42465`):
+    - **Konfigurasi & Resources:** Penambahan dependensi Navigation Compose, MVVM ViewModel, Retrofit2, OkHttp3, Coil, dan Security Crypto pada `build.gradle.kts`, izin Internet/Kamera pada `AndroidManifest.xml`, serta standarisasi `strings.xml` dan `dimens.xml`.
+    - **Network & Keamanan JWT:** Implementasi `TokenManager` (`EncryptedSharedPreferences`), `AuthModels`, `ApiService`, `RetrofitClient`, `AuthRepository`, dan `AuthViewModel` (`StateFlow` & validasi input).
+  - **Implementasi Rute Navigasi & UI Otentikasi (`SF-01`)** (`7b27cbe`, `ccccaeb`, `7b8eaaa`, `2e11935`, `2486c2c`, `daaf990`, `08099fa`, `235f22a`, `fe8d5a0`):
+    - **Rute & Layar Compose:** Pemisahan rute `DestinasiLogin`, `DestinasiRegister`, dan `DestinasiBeranda`, serta pembuatan `LoginScreen`, `RegisterScreen`, dan `BerandaScreen` berbasis peran (`Admin` & `User`).
+    - **Navigasi Utama:** Konfigurasi `PetaNavigasi` (*NavHost* Jetpack Compose) dan integrasi ke `MainActivity`.
 
