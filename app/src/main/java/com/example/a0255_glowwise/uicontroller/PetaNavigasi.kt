@@ -1,0 +1,67 @@
+package com.example.a0255_glowwise.uicontroller
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.a0255_glowwise.uicontroller.route.DestinasiBeranda
+import com.example.a0255_glowwise.uicontroller.route.DestinasiLogin
+import com.example.a0255_glowwise.uicontroller.route.DestinasiRegister
+import com.example.a0255_glowwise.view.BerandaScreen
+import com.example.a0255_glowwise.view.LoginScreen
+import com.example.a0255_glowwise.view.RegisterScreen
+import com.example.a0255_glowwise.viewmodel.AuthViewModel
+
+@Composable
+fun PetaNavigasi(
+    authViewModel: AuthViewModel,
+    navController: NavHostController = rememberNavController()
+) {
+    val startDestination = if (authViewModel.isLoggedIn()) {
+        DestinasiBeranda.route
+    } else {
+        DestinasiLogin.route
+    }
+
+    NavHost(
+        navController = navController,
+        startDestination = startDestination
+    ) {
+        composable(DestinasiLogin.route) {
+            LoginScreen(
+                viewModel = authViewModel,
+                onNavigateToRegister = {
+                    navController.navigate(DestinasiRegister.route)
+                },
+                onLoginSuccess = {
+                    navController.navigate(DestinasiBeranda.route) {
+                        popUpTo(DestinasiLogin.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(DestinasiRegister.route) {
+            RegisterScreen(
+                viewModel = authViewModel,
+                onNavigateToLogin = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(DestinasiBeranda.route) {
+            BerandaScreen(
+                namaPengguna = authViewModel.getUserNama(),
+                rolePengguna = authViewModel.getUserRole(),
+                onLogout = {
+                    authViewModel.logout()
+                    navController.navigate(DestinasiLogin.route) {
+                        popUpTo(DestinasiBeranda.route) { inclusive = true }
+                    }
+                }
+            )
+        }
+    }
+}
