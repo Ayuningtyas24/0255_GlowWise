@@ -132,4 +132,9 @@ Berikut adalah linimasa pengembangan proyek **GlowWise** berdasarkan riwayat pen
   - **Implementasi Rute Navigasi & UI Otentikasi (`SF-01`)** (`7b27cbe`, `ccccaeb`, `7b8eaaa`, `2e11935`, `2486c2c`, `daaf990`, `08099fa`, `235f22a`, `fe8d5a0`):
     - **Rute & Layar Compose:** Pemisahan rute `DestinasiLogin`, `DestinasiRegister`, dan `DestinasiBeranda`, serta pembuatan `LoginScreen`, `RegisterScreen`, dan `BerandaScreen` berbasis peran (`Admin` & `User`).
     - **Navigasi Utama:** Konfigurasi `PetaNavigasi` (*NavHost* Jetpack Compose) dan integrasi ke `MainActivity`.
+- *Sabtu, 12 Desember 2026*
+  - **Penyelarasan Registrasi & Implementasi Modul Bahan Aktif (`SF-03`)** (`84237c1`, `944aa01`, `b22bba2`, `8999fc5`):
+    - **Penyesuaian Form Registrasi (`SF-01A`):** Menghapus kolom input opsional Jenis Kulit pada `RegisterScreen` agar selaras dengan alur SRS (diisi otomatis melalui fitur Skin Scan).
+    - **Layer Data & ViewModel Bahan Aktif:** Menambahkan `IngredientModels`, endpoint CRUDS & *Conflict Checker* pada `ApiService`, `IngredientRepository`, serta `IngredientViewModel`.
+    - **Antarmuka & Navigasi Bahan Aktif:** Mengimplementasikan `DestinasiBahan`, `BahanScreen` (pencarian bahan, pemilihan bahan untuk cek konflik, serta tombol Tambah/Edit/Hapus khusus peran `admin`), dan menghubungkannya ke `BerandaScreen` melalui `PetaNavigasi`.
 
