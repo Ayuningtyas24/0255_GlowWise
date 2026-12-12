@@ -17,6 +17,7 @@ import com.example.a0255_glowwise.R
 fun BerandaScreen(
     namaPengguna: String,
     rolePengguna: String,
+    onNavigateToBahan: () -> Unit,
     onLogout: () -> Unit
 ) {
     Scaffold(
@@ -61,6 +62,15 @@ fun BerandaScreen(
                 },
                 style = MaterialTheme.typography.bodyMedium
             )
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_large)))
+            Button(
+                onClick = onNavigateToBahan,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.button_height))
+            ) {
+                Text(stringResource(R.string.menu_ingredients))
+            }
         }
     }
 }

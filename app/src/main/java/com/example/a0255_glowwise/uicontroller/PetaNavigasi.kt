@@ -5,17 +5,21 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.a0255_glowwise.uicontroller.route.DestinasiBahan
 import com.example.a0255_glowwise.uicontroller.route.DestinasiBeranda
 import com.example.a0255_glowwise.uicontroller.route.DestinasiLogin
 import com.example.a0255_glowwise.uicontroller.route.DestinasiRegister
+import com.example.a0255_glowwise.view.BahanScreen
 import com.example.a0255_glowwise.view.BerandaScreen
 import com.example.a0255_glowwise.view.LoginScreen
 import com.example.a0255_glowwise.view.RegisterScreen
 import com.example.a0255_glowwise.viewmodel.AuthViewModel
+import com.example.a0255_glowwise.viewmodel.IngredientViewModel
 
 @Composable
 fun PetaNavigasi(
     authViewModel: AuthViewModel,
+    ingredientViewModel: IngredientViewModel,
     navController: NavHostController = rememberNavController()
 ) {
     val startDestination = if (authViewModel.isLoggedIn()) {
@@ -55,11 +59,24 @@ fun PetaNavigasi(
             BerandaScreen(
                 namaPengguna = authViewModel.getUserNama(),
                 rolePengguna = authViewModel.getUserRole(),
+                onNavigateToBahan = {
+                    navController.navigate(DestinasiBahan.route)
+                },
                 onLogout = {
                     authViewModel.logout()
                     navController.navigate(DestinasiLogin.route) {
                         popUpTo(DestinasiBeranda.route) { inclusive = true }
                     }
+                }
+            )
+        }
+
+        composable(DestinasiBahan.route) {
+            BahanScreen(
+                viewModel = ingredientViewModel,
+                userRole = authViewModel.getUserRole(),
+                onNavigateBack = {
+                    navController.popBackStack()
                 }
             )
         }
