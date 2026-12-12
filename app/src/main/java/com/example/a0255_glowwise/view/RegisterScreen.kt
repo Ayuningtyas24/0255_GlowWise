@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -28,7 +27,6 @@ fun RegisterScreen(
     var nama by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var jenisKulit by remember { mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
 
     LaunchedEffect(uiState) {
@@ -84,16 +82,6 @@ fun RegisterScreen(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_medium)))
-
-        OutlinedTextField(
-            value = jenisKulit,
-            onValueChange = { jenisKulit = it },
-            label = { Text(stringResource(R.string.label_jenis_kulit) + " (Opsional)") },
-            leadingIcon = { Icon(Icons.Default.Face, contentDescription = null) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_large)))
 
         if (uiState is AuthUiState.Error) {
@@ -106,7 +94,7 @@ fun RegisterScreen(
         }
 
         Button(
-            onClick = { viewModel.register(nama, email, password, jenisKulit.ifBlank { null }) },
+            onClick = { viewModel.register(nama, email, password, null) },
             enabled = uiState !is AuthUiState.Loading,
             modifier = Modifier
                 .fillMaxWidth()
