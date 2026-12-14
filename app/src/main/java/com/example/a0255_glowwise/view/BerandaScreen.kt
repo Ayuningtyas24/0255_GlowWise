@@ -18,6 +18,7 @@ fun BerandaScreen(
     namaPengguna: String,
     rolePengguna: String,
     onNavigateToBahan: () -> Unit,
+    onNavigateToProduk: () -> Unit,
     onLogout: () -> Unit
 ) {
     Scaffold(
@@ -70,6 +71,15 @@ fun BerandaScreen(
                     .height(dimensionResource(R.dimen.button_height))
             ) {
                 Text(stringResource(R.string.menu_ingredients))
+            }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+            Button(
+                onClick = onNavigateToProduk,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.button_height))
+            ) {
+                Text(stringResource(R.string.menu_products))
             }
         }
     }

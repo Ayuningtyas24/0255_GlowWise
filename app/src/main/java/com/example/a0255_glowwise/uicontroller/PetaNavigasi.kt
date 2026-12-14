@@ -8,18 +8,22 @@ import androidx.navigation.compose.rememberNavController
 import com.example.a0255_glowwise.uicontroller.route.DestinasiBahan
 import com.example.a0255_glowwise.uicontroller.route.DestinasiBeranda
 import com.example.a0255_glowwise.uicontroller.route.DestinasiLogin
+import com.example.a0255_glowwise.uicontroller.route.DestinasiProduk
 import com.example.a0255_glowwise.uicontroller.route.DestinasiRegister
 import com.example.a0255_glowwise.view.BahanScreen
 import com.example.a0255_glowwise.view.BerandaScreen
 import com.example.a0255_glowwise.view.LoginScreen
+import com.example.a0255_glowwise.view.ProdukScreen
 import com.example.a0255_glowwise.view.RegisterScreen
 import com.example.a0255_glowwise.viewmodel.AuthViewModel
 import com.example.a0255_glowwise.viewmodel.IngredientViewModel
+import com.example.a0255_glowwise.viewmodel.ProductViewModel
 
 @Composable
 fun PetaNavigasi(
     authViewModel: AuthViewModel,
     ingredientViewModel: IngredientViewModel,
+    productViewModel: ProductViewModel,
     navController: NavHostController = rememberNavController()
 ) {
     val startDestination = if (authViewModel.isLoggedIn()) {
@@ -62,6 +66,9 @@ fun PetaNavigasi(
                 onNavigateToBahan = {
                     navController.navigate(DestinasiBahan.route)
                 },
+                onNavigateToProduk = {
+                    navController.navigate(DestinasiProduk.route)
+                },
                 onLogout = {
                     authViewModel.logout()
                     navController.navigate(DestinasiLogin.route) {
@@ -74,6 +81,16 @@ fun PetaNavigasi(
         composable(DestinasiBahan.route) {
             BahanScreen(
                 viewModel = ingredientViewModel,
+                userRole = authViewModel.getUserRole(),
+                onNavigateBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(DestinasiProduk.route) {
+            ProdukScreen(
+                viewModel = productViewModel,
                 userRole = authViewModel.getUserRole(),
                 onNavigateBack = {
                     navController.popBackStack()
