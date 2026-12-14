@@ -19,6 +19,9 @@ fun BerandaScreen(
     rolePengguna: String,
     onNavigateToBahan: () -> Unit,
     onNavigateToProduk: () -> Unit,
+    onNavigateToRutinitas: () -> Unit,
+    onNavigateToUlasan: () -> Unit,
+    onNavigateToScan: () -> Unit,
     onLogout: () -> Unit
 ) {
     Scaffold(
@@ -80,6 +83,33 @@ fun BerandaScreen(
                     .height(dimensionResource(R.dimen.button_height))
             ) {
                 Text(stringResource(R.string.menu_products))
+            }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+            Button(
+                onClick = onNavigateToRutinitas,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.button_height))
+            ) {
+                Text(stringResource(R.string.menu_routines))
+            }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+            Button(
+                onClick = onNavigateToUlasan,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.button_height))
+            ) {
+                Text(stringResource(R.string.menu_reviews))
+            }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
+            Button(
+                onClick = onNavigateToScan,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(dimensionResource(R.dimen.button_height))
+            ) {
+                Text(stringResource(R.string.menu_skin_scan))
             }
         }
     }
