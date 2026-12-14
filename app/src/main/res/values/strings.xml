@@ -37,6 +37,9 @@
     <!-- Menu & Aksi Fitur -->
     <string name="menu_ingredients">Bahan Aktif</string>
     <string name="menu_products">Katalog Produk</string>
+    <string name="menu_routines">Jadwal Rutinitas</string>
+    <string name="menu_reviews">Ulasan Produk</string>
+    <string name="menu_skin_scan">Scan Wajah</string>
     <string name="btn_add">Tambah</string>
     <string name="btn_edit">Edit</string>
     <string name="btn_delete">Hapus</string>
