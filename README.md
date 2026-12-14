@@ -138,3 +138,19 @@ Berikut adalah linimasa pengembangan proyek **GlowWise** berdasarkan riwayat pen
     - **Layer Data & ViewModel Bahan Aktif:** Menambahkan `IngredientModels`, endpoint CRUDS & *Conflict Checker* pada `ApiService`, `IngredientRepository`, serta `IngredientViewModel`.
     - **Antarmuka & Navigasi Bahan Aktif:** Mengimplementasikan `DestinasiBahan`, `BahanScreen` (pencarian bahan, pemilihan bahan untuk cek konflik, serta tombol Tambah/Edit/Hapus khusus peran `admin`), dan menghubungkannya ke `BerandaScreen` melalui `PetaNavigasi`.
 
+### Minggu 6 (14 Desember 2026 – 20 Desember 2026)
+
+*Fokus: Implementasi Modul Katalog Produk (`SF-04`), Jadwal Rutinitas (`SF-05`), Ulasan Produk (`SF-06`), Scan Wajah (`SF-02`), serta Ekspor PDF Lokal (`SF-07`)*
+
+- *Senin, 14 Desember 2026*
+  - **Implementasi Katalog Produk Skincare (`SF-04`)** (`5c78c9c`, `7041d31`, `0c4a0eb`, `c91b44d`):
+    - **Layer Data & ViewModel:** Penambahan `ProductModels`, endpoint `/api/products` pada `ApiService`, `ProductRepository`, dan `ProductViewModel`.
+    - **UI & Navigasi:** Pembuatan `DestinasiProduk` dan `ProdukScreen` (pencarian produk/merk, filter chip kategori, serta aksi Tambah/Edit/Hapus khusus `admin`).
+  - **Implementasi Jadwal Rutinitas AM/PM (`SF-05`)** (`8b00a14`, `67a0519`, `2552e2c`, `d1ad931`):
+    - **Layer Data & UI:** Penambahan `RoutineModels`, endpoint `/api/routines`, `RoutineRepository`, `RoutineViewModel`, `DestinasiRutinitas`, dan `RutinitasScreen` (filter `AM/PM`, checklist status selesai, tambah & hapus jadwal).
+  - **Implementasi Ulasan & Rating Produk (`SF-06`)** (`d3162f8`, `9ecdfd2`, `43deede`):
+    - **Layer Data & UI:** Penambahan `ReviewModels`, `ReviewRepository`, `ReviewViewModel`, `DestinasiUlasan`, dan `UlasanScreen` (tampilan rata-rata rating, tulis ulasan, dan hapus ulasan).
+  - **Implementasi Scan Wajah (`SF-02`), Ekspor PDF (`SF-07`), & Integrasi Navigasi** (`9c1c144`, `75cd46e`, `fd3e32f`, `e5d6820`, `2cf47b8`, `41d8b84`):
+    - **Scan Wajah & PDF Lokal:** Penambahan `SkinScanModels`, `SkinScanRepository`, `SkinScanViewModel`, `PdfHelper` (ekspor & hapus PDF lokal), `DestinasiScan`, dan `ScanScreen`.
+    - **Navigasi Utama:** Penghubungan seluruh fitur (`SF-02` s.d. `SF-07`) pada `BerandaScreen`, `PetaNavigasi`, dan `MainActivity`.
+
