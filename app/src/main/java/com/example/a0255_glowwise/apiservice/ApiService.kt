@@ -7,6 +7,9 @@ import com.example.a0255_glowwise.modeldata.IngredientListResponse
 import com.example.a0255_glowwise.modeldata.IngredientRequest
 import com.example.a0255_glowwise.modeldata.IngredientSingleResponse
 import com.example.a0255_glowwise.modeldata.LoginRequest
+import com.example.a0255_glowwise.modeldata.ProductListResponse
+import com.example.a0255_glowwise.modeldata.ProductRequest
+import com.example.a0255_glowwise.modeldata.ProductSingleResponse
 import com.example.a0255_glowwise.modeldata.RefreshRequest
 import com.example.a0255_glowwise.modeldata.RegisterRequest
 import com.example.a0255_glowwise.modeldata.RegisterResponse
@@ -51,4 +54,27 @@ interface ApiService {
 
     @POST("ingredients/check-conflict")
     suspend fun checkConflict(@Body request: CheckConflictRequest): Response<CheckConflictResponse>
+
+    // SF-04: Katalog Produk Skincare
+    @GET("products")
+    suspend fun getProducts(
+        @Query("search") search: String? = null,
+        @Query("kategori") kategori: String? = null,
+        @Query("jenis_kulit") jenisKulit: String? = null
+    ): Response<ProductListResponse>
+
+    @GET("products/{id}")
+    suspend fun getProductById(@Path("id") id: Int): Response<ProductSingleResponse>
+
+    @POST("products")
+    suspend fun createProduct(@Body request: ProductRequest): Response<ProductSingleResponse>
+
+    @PUT("products/{id}")
+    suspend fun updateProduct(
+        @Path("id") id: Int,
+        @Body request: ProductRequest
+    ): Response<ProductSingleResponse>
+
+    @DELETE("products/{id}")
+    suspend fun deleteProduct(@Path("id") id: Int): Response<ProductSingleResponse>
 }
