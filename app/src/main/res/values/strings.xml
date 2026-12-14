@@ -33,4 +33,13 @@
     <string name="err_field_kosong">Kolom ini wajib diisi</string>
     <string name="err_email_invalid">Format email tidak valid</string>
     <string name="err_password_short">Kata sandi minimal 8 karakter</string>
+
+    <!-- Menu & Aksi Fitur -->
+    <string name="menu_ingredients">Bahan Aktif</string>
+    <string name="menu_products">Katalog Produk</string>
+    <string name="btn_add">Tambah</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
 </resources>
