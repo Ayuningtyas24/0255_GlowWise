@@ -153,4 +153,7 @@ Berikut adalah linimasa pengembangan proyek **GlowWise** berdasarkan riwayat pen
   - **Implementasi Scan Wajah (`SF-02`), Ekspor PDF (`SF-07`), & Integrasi Navigasi** (`9c1c144`, `75cd46e`, `fd3e32f`, `e5d6820`, `2cf47b8`, `41d8b84`):
     - **Scan Wajah & PDF Lokal:** Penambahan `SkinScanModels`, `SkinScanRepository`, `SkinScanViewModel`, `PdfHelper` (ekspor & hapus PDF lokal), `DestinasiScan`, dan `ScanScreen`.
     - **Navigasi Utama:** Penghubungan seluruh fitur (`SF-02` s.d. `SF-07`) pada `BerandaScreen`, `PetaNavigasi`, dan `MainActivity`.
+- *Sabtu, 19 Desember 2026*
+  - **Penambahan Akses Kamera (Selfie) pada Scan Wajah (`SF-02`)** (`adf9273`):
+    - **Kamera & Galeri:** Penambahan tombol **Kamera (Selfie)** menggunakan `ActivityResultContracts.TakePicturePreview()` pada `ScanScreen` berdampingan dengan pemilih galeri agar selaras dengan spesifikasi perangkat keras di SRS.
 
