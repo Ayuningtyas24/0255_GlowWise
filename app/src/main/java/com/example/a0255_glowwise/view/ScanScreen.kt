@@ -1,5 +1,6 @@
 package com.example.a0255_glowwise.view
 
+import android.graphics.Bitmap
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -49,6 +50,18 @@ fun ScanScreen(
         }
     }
 
+    val cameraLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicturePreview()
+    ) { bitmap: Bitmap? ->
+        bitmap?.let {
+            val tempFile = File(context.cacheDir, "scan_selfie_${System.currentTimeMillis()}.jpg")
+            tempFile.outputStream().use { output ->
+                it.compress(Bitmap.CompressFormat.JPEG, 90, output)
+            }
+            viewModel.uploadScan(tempFile, catatanKeluhan)
+        }
+    }
+
     LaunchedEffect(Unit) {
         viewModel.loadScans()
     }
@@ -79,14 +92,28 @@ fun ScanScreen(
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
-            Button(
-                onClick = { imagePickerLauncher.launch("image/*") },
-                enabled = uiState !is SkinScanUiState.Loading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(dimensionResource(R.dimen.button_height))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_small)),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Pilih Foto Wajah & Analisis")
+                Button(
+                    onClick = { cameraLauncher.launch(null) },
+                    enabled = uiState !is SkinScanUiState.Loading,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(dimensionResource(R.dimen.button_height))
+                ) {
+                    Text("Kamera (Selfie)")
+                }
+                Button(
+                    onClick = { imagePickerLauncher.launch("image/*") },
+                    enabled = uiState !is SkinScanUiState.Loading,
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(dimensionResource(R.dimen.button_height))
+                ) {
+                    Text("Pilih Galeri")
+                }
             }
 
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacing_small)))
